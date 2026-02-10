@@ -27,43 +27,57 @@ body {
     padding: 0 20px;
 }
 
+@media (max-width: 768px) {
+    .container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+}
+
 h2 {
     color: var(--text-main);
     font-weight: 700;
     margin-bottom: 30px;
 }
 
-.navbar {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    padding: 20px 40px;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: var(--shadow);
-    margin-bottom: 40px;
+@media (max-width: 576px) {
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
 }
 
-.navbar h2 {
-    margin: 0;
-    color: white;
-    font-size: 1.5rem;
+header.navbar {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 0.8rem 1rem;
 }
 
-.navbar div a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    padding: 8px 16px;
-    border-radius: var(--border-radius);
-    background: rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-    font-weight: 500;
+header.navbar .navbar-brand {
+    font-size: 1.8rem;
 }
 
-.navbar div a:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+@media (max-width: 576px) {
+    header.navbar {
+        padding: 0.6rem 0.5rem;
+    }
+
+    header.navbar .navbar-brand span {
+        font-size: 0.9rem;
+    }
+}
+
+
+.main-content {
+    padding: 20px 4%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 10px 2%;
+    }
 }
 
 fieldset {
@@ -75,11 +89,17 @@ fieldset {
     margin-bottom: 30px;
 }
 
+@media (max-width: 576px) {
+    fieldset {
+        padding: 20px 15px;
+    }
+}
+
 legend {
     font-size: 1.2rem;
     font-weight: 700;
     color: var(--primary-color);
-    padding: 0 10px;
+    padding: 0 5px;
     margin-bottom: 20px;
     float: left;
     width: 100%;
@@ -149,24 +169,82 @@ button[type="submit"]:hover {
     background: #e2e8f0;
 }
 
-/* Estilos para el buscador de correo */
-#contenedor_correo_existente {
-    max-width: 100% !important;
+/* --- DASHBOARD COMPONENTS --- */
+.stat-card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    height: 100%;
+    position: relative;
 }
 
-#correo_existente {
-    padding-left: 45px !important;
-    font-size: 1.1rem;
-    border-width: 2px;
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Estilos para tablas */
+.stat-icon {
+    font-size: 2rem;
+    opacity: 0.3;
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+}
+
+.resp-card {
+    border-left: 5px solid var(--primary-color);
+    background: #f8f9fa;
+    border-radius: 12px;
+    transition: all 0.2s;
+}
+
+.resp-card:hover {
+    background: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-badge {
+    background: #e9ecef;
+    color: #495057;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    margin: 2px;
+    display: inline-block;
+    font-weight: 600;
+    border: 1px solid #dee2e6;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+/* --- TABLE & LIST COMPONENTS --- */
 .table-container {
     background: white;
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
     overflow: hidden;
     margin-top: 20px;
+}
+
+.table-responsive {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .table-responsive {
+        padding: 10px;
+    }
 }
 
 table {
@@ -183,6 +261,7 @@ th {
     letter-spacing: 0.05em;
     padding: 16px;
     border-bottom: 2px solid #edf2f4;
+    white-space: nowrap;
 }
 
 td {
@@ -191,38 +270,101 @@ td {
     color: var(--text-main);
 }
 
-tr:last-child td {
-    border-bottom: none;
-}
-
-tr:hover td {
-    background-color: #f8f9fa;
-}
-
-/* Badges de estado */
-.badge {
+.status-pill {
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.priority-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.fecha-vencida {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+.fecha-proxima {
+    color: #fd7e14;
+    font-weight: 700;
+}
+
+.fecha-ok {
+    color: #198754;
+}
+
+.btn-edit {
+    color: #4361ee;
+    background: #f0f3ff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-edit:hover {
+    background: #4361ee;
+    color: white;
+}
+
+.filter-section {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .filter-section {
+        padding: 15px;
+    }
+}
+
+/* --- FORM COMPONENTS --- */
+.form-section {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.time-badge {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    background: #e9ecef;
+    border-radius: 12px;
+    color: #495057;
     font-weight: 600;
+    margin-left: 10px;
+    display: inline-block;
 }
 
-.badge-pendiente {
-    background: #fff3cd;
-    color: #856404;
+#correo_existente {
+    padding-left: 12px !important;
 }
 
-.badge-asignado {
-    background: #cce5ff;
-    color: #004085;
-}
-
-.badge-iniciado {
-    background: #d4edda;
-    color: #155724;
-}
-
-.badge-completado {
-    background: #d1ecf1;
-    color: #0c5460;
+.input-group-text {
+    background-color: #f8f9fa;
+    color: var(--text-muted);
 }

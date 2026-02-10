@@ -34,32 +34,8 @@ while ($m = $materiales_query->fetch_assoc()) {
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<style>
-    /* Ajustes adicionales para el diseño premium */
-    .form-section {
-        animation: fadeIn 0.5s ease-out;
-    }
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    .input-group-text {
-        background-color: white;
-        border-right: none;
-    }
-    .input-group .form-control {
-        border-left: none;
-    }
-    .time-badge {
-        font-size: 0.85rem;
-        padding: 4px 10px;
-        background: #e9ecef;
-        border-radius: 12px;
-        color: #495057;
-        font-weight: 600;
-        margin-left: 10px;
-    }
-</style>
+</head>
+<body>
 <script>
 let existingEmailValid = false;
 let emailValidationTimeout = null;
@@ -203,113 +179,122 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 <body>
 
-<div class="navbar">
+<!-- <div class="navbar">
     <h2><i class="bi bi-plus-circle-dotted"></i> Nueva Solicitud de Marketing</h2>
     <div>
         <a href="index.php"><i class="bi bi-house-door"></i> Inicio</a>
         <a href="view_requests.php"><i class="bi bi-list-task"></i> Solicitudes</a>       
     </div>
-</div>
+</div> -->
 
-<div class="container">
-    <form action="save_request.php" method="POST" class="form-section">
+<?php
+$pagina_actual = 'add';
+$titulo_header = 'Nueva Solicitud';
+$icono_seccion = 'bi-plus-circle-dotted';
+require '../includes/header.php';
+?>
 
-        <!-- DATOS DEL SOLICITANTE -->
-        <fieldset>
-            <legend><i class="bi bi-person-badge"></i> Datos del Solicitante</legend>
+<div class="main-content">
+    <div class="container">
+        <form action="save_request.php" method="POST" class="form-section">
 
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <label for="correo_existente" class="mb-0">Buscar Solicitante por Correo:</label>
-                <button type="button" id="btnMantenimientoSolicitante" class="btn btn-sm btn-success">
-                    <i class="bi bi-people-fill"></i> Gestionar Solicitantes
-                </button>
-            </div>
+            <!-- DATOS DEL SOLICITANTE -->
+            <fieldset>
+                <legend><i class="bi bi-person-badge"></i> Datos del Solicitante</legend>
 
-            <div class="position-relative mb-3">
-                <div class="input-group">
-                    <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    <input type="email" id="correo_existente" name="correo_existente" 
-                           class="form-control form-control-lg" 
-                           placeholder="Escriba el correo para buscar..." required>
-                    <span id="email_status_icon" class="input-group-text" style="display:none;"></span>
-                </div>
-                <small id="email_validation_message" class="d-block mt-2"></small>
-            </div>
-
-            <div class="mb-3">
-                <label>Unidad / Departamento:</label>
-                <div class="input-group">
-                    <select name="unidad_id" id="unidadSelect" class="form-select" required>
-                        <option value="">-- Selecciona unidad --</option>
-                        <?php
-                        $unidades = $mysqli->query("SELECT id, nombre FROM unidades ORDER BY nombre ASC");
-                        while ($u = $unidades->fetch_assoc()):
-                        ?>
-                            <option value="<?= $u['id'] ?>"><?= htmlspecialchars($u['nombre']) ?></option>
-                        <?php endwhile; ?>
-                    </select>
-                    <button type="button" id="addUnidadBtn" class="btn btn-outline-primary"><i class="bi bi-plus-lg"></i></button>
-                </div>
-            </div>
-        </fieldset>
-
-        <!-- DATOS DE LA SOLICITUD -->
-        <fieldset>
-            <legend><i class="bi bi-file-earmark-text"></i> Detalles de la Solicitud</legend>
-
-            <div class="row g-3">
-                <div class="col-12 mb-3">
-                    <label>Descripción de la Solicitud:</label>
-                    <input type="text" name="solicitud" class="form-control" placeholder="¿Qué necesitas?" required>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <label for="correo_existente" class="mb-0">Buscar Solicitante por Correo:</label>
+                    <button type="button" id="btnMantenimientoSolicitante" class="btn btn-sm btn-success">
+                        <i class="bi bi-people-fill"></i> Gestionar Solicitantes
+                    </button>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <label>Prioridad:</label>
-                    <select name="prioridad" class="form-select" required>
-                        <option value="ALTA">🔴 ALTA</option>
-                        <option value="MEDIA" selected>🟡 MEDIA</option>
-                        <option value="BAJA">🟢 BAJA</option>
-                    </select>
+                <div class="position-relative mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="email" id="correo_existente" name="correo_existente" 
+                            class="form-control form-control-lg" 
+                            placeholder="Escriba el correo para buscar..." required>
+                        <span id="email_status_icon" class="input-group-text" style="display:none;"></span>
+                    </div>
+                    <small id="email_validation_message" class="d-block mt-2"></small>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <label>Tipo de Material:</label>
-                    <select name="tipo_material" id="tipo_material" class="form-select" required onchange="updateEstimatedTime()">
-                        <option value="">-- Selecciona tipo --</option>
-                        <?php foreach ($materiales as $m): ?>
-                            <option value="<?= $m['tipo'] ?>" data-time="<?= $m['tiempo_estimado'] ?>">
-                                <?= $m['tipo'] ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                    <span id="estimated_time_display" class="time-badge mt-2" style="display:none;"></span>
+                <div class="mb-3">
+                    <label>Unidad / Departamento:</label>
+                    <div class="input-group">
+                        <select name="unidad_id" id="unidadSelect" class="form-select" required>
+                            <option value="">-- Selecciona unidad --</option>
+                            <?php
+                            $unidades = $mysqli->query("SELECT id, nombre FROM unidades ORDER BY nombre ASC");
+                            while ($u = $unidades->fetch_assoc()):
+                            ?>
+                                <option value="<?= $u['id'] ?>"><?= htmlspecialchars($u['nombre']) ?></option>
+                            <?php endwhile; ?>
+                        </select>
+                        <button type="button" id="addUnidadBtn" class="btn btn-outline-primary"><i class="bi bi-plus-lg"></i></button>
+                    </div>
                 </div>
+            </fieldset>
 
-                <div class="col-md-6 mb-3">
-                    <label>Responsable (Opcional):</label>
-                    <select name="responsable_id" class="form-select">
-                        <option value="">-- Sin asignar --</option>
-                        <?php 
-                        $responsables->data_seek(0);
-                        while ($r = $responsables->fetch_assoc()):
-                            $ocupado = $r['activas'] > 0;
-                            $label = htmlspecialchars($r['nombre']);
-                            if ($r['en_cola'] > 0) $label .= " ({$r['en_cola']} en cola)";
-                            if ($ocupado) $label .= " (atendiendo)";
-                        ?>
-                            <option value="<?= $r['id'] ?>" <?= $ocupado ? 'style="color:gray;"' : '' ?>>
-                                <?= $label ?>
-                            </option>
-                        <?php endwhile; ?>
-                    </select>
+            <!-- DATOS DE LA SOLICITUD -->
+            <fieldset>
+                <legend><i class="bi bi-file-earmark-text"></i> Detalles de la Solicitud</legend>
+
+                <div class="row g-3">
+                    <div class="col-12 mb-3">
+                        <label>Descripción de la Solicitud:</label>
+                        <input type="text" name="solicitud" class="form-control" placeholder="¿Qué necesitas?" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Prioridad:</label>
+                        <select name="prioridad" class="form-select" required>
+                            <option value="ALTA">🔴 ALTA</option>
+                            <option value="MEDIA" selected>🟡 MEDIA</option>
+                            <option value="BAJA">🟢 BAJA</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Tipo de Material:</label>
+                        <select name="tipo_material" id="tipo_material" class="form-select" required onchange="updateEstimatedTime()">
+                            <option value="">-- Selecciona tipo --</option>
+                            <?php foreach ($materiales as $m): ?>
+                                <option value="<?= $m['tipo'] ?>" data-time="<?= $m['tiempo_estimado'] ?>">
+                                    <?= $m['tipo'] ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <span id="estimated_time_display" class="time-badge mt-2" style="display:none;"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Responsable (Opcional):</label>
+                        <select name="responsable_id" class="form-select">
+                            <option value="">-- Sin asignar --</option>
+                            <?php 
+                            $responsables->data_seek(0);
+                            while ($r = $responsables->fetch_assoc()):
+                                $ocupado = $r['activas'] > 0;
+                                $label = htmlspecialchars($r['nombre']);
+                                if ($r['en_cola'] > 0) $label .= " ({$r['en_cola']} en cola)";
+                                if ($ocupado) $label .= " (atendiendo)";
+                            ?>
+                                <option value="<?= $r['id'] ?>" <?= $ocupado ? 'style="color:gray;"' : '' ?>>
+                                    <?= $label ?>
+                                </option>
+                            <?php endwhile; ?>
+                        </select>
+                    </div>
                 </div>
-            </div>
-        </fieldset>
+            </fieldset>
 
-        <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm">
-            <i class="bi bi-save"></i> Guardar Solicitud
-        </button>
-    </form>
+            <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm">
+                <i class="bi bi-save"></i> Guardar Solicitud
+            </button>
+        </form>
+    </div>
 </div>
 
 <!-- Modales -->

@@ -52,18 +52,9 @@ while ($m = $materiales_query->fetch_assoc()) {
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<style>
-    .time-badge {
-        font-size: 0.85rem;
-        padding: 4px 10px;
-        background: #e9ecef;
-        border-radius: 12px;
-        color: #495057;
-        font-weight: 600;
-        margin-left: 10px;
-    }
-    .list-group-item-action { cursor: pointer; }
-</style>
+</head>
+<body>
+
 <script>
 let existingEmailValid = true; // Inicialmente es válido porque ya existe uno
 let emailValidationTimeout = null;
@@ -190,13 +181,21 @@ document.addEventListener('DOMContentLoaded', function() {
 </head>
 <body>
 
-<div class="navbar">
+<!-- <div class="navbar">
     <h2><i class="bi bi-pencil-square"></i> Editar Solicitud #<?= $id ?></h2>
     <div>
         <a href="index.php"><i class="bi bi-house-door"></i> Inicio</a>
         <a href="view_requests.php"><i class="bi bi-list-task"></i> Solicitudes</a>       
     </div>
-</div>
+</div> -->
+
+<?php
+$id = $_GET['id'] ?? '0'; // Obtienes el ID para el título
+$pagina_actual = 'edit';
+$titulo_header = "Editar Solicitud #$id";
+$icono_seccion = 'bi-pencil-square';
+require '../includes/header.php';
+?>
 
 <div class="container">
     <form id="formEditarSolicitud">
